@@ -1,69 +1,36 @@
-# Rouzsean POS System
+<p align="center">
+  <img src="assets/images/logo.png" alt="Rouzsean POS" width="120" />
+</p>
 
-**A complete, offline-first Point of Sale system for sari-sari stores, variety stores and small
-shops — rebuilt in Flutter for Android tablets and phones, Windows PCs and the web.**
+<h1 align="center">Rouzsean POS System</h1>
 
-Rouzsean POS started life as an Android-only Java app (`com.refresh.pos`). This project is a
-ground-up rewrite in Flutter: every screen, dialog, business rule, print routine and database
-table of the original has been carried over, so both apps can open the same `POS.db` file — now
-with a modern interface, a PC version and a long list of features the original never had.
+<p align="center"><b>Offline-first Point of Sale for sari-sari stores — built with Flutter for Android, Windows and the web.</b></p>
 
-Everything runs **on the device**. There is no server to rent, no internet connection required and
-no subscription: products, sales, utang, finances, staff and shifts live in one SQLite file on the
-tablet or PC, and a second device can mirror the data over your local Wi-Fi when you want it.
+<p align="center"><a href="https://github.com/SeanRoger1007/Rouzsean-pos-flutter/releases/latest"><b>Download the APK</b></a></p>
 
-### What it can do
+Everything stays on the device in one SQLite file: products, sales, utang, finances, staff and
+shifts. No internet, no server, no subscription. Rouzsean POS is a Flutter rewrite of the original
+Android app, with a modern interface and extras like the utang ledger, void & refund, stock
+adjustments, shifts with X / Z readings and PIN roles.
 
-- **Sell fast.** A searchable, category-grouped product grid with camera or USB barcode scanning,
-  pack / piece pricing, quantity edits, discounts, and a checkout that accepts **Cash**, **GCash**
-  or **Utang**, calculates change and prints a thermal receipt.
-- **Track utang (credit).** Customer accounts with balances, payment history, partial or full
-  payments that flow into the Cash Register or GCash balance, and receipts that show the running
-  utang balance.
-- **Fix mistakes safely.** Void or partially refund a receipt: stock goes back, money is reversed
-  from the right drawer, and the receipt is stamped `VOIDED` / `REFUNDED`. Write off damaged or
-  expired stock (or add found stock) without faking a sale.
-- **Run shifts like a real register.** Open a shift with the cashier on duty and an opening float,
-  take a live **X-reading** any time, then close with the counted cash: the app shows **Over** or
-  **Short** against the expected drawer, optionally corrects the Cash Register, and files a frozen,
-  printable **Z-reading** in the shift history.
-- **Protect sensitive actions with PINs.** Give each staff member a Cashier or Manager role and an
-  optional 4-digit PIN (stored hashed). Void / Refund and Stock Adjustment ask for a Manager or
-  Owner PIN; backups, staff changes and Owner settings ask for the Owner PIN.
-- **See the money.** Finance categories for expenses and income, an e-loading station, owner
-  withdrawals and personal use, and a dashboard with daily / weekly / monthly sales charts, profit,
-  cash on hand and GCash balance.
-- **Never lose the data.** One-file backup export / restore that includes the app settings,
-  automatic daily safety copies, and a safe way to move everything to a new device.
-- **Use more than one device.** Optional LAN sync lets a second terminal mirror the main one over
-  the shop's Wi-Fi.
-- **Pick your screen.** Android with Bluetooth thermal printers and camera scanning, Windows for
-  the counter PC with any installed printer and a USB scanner, or the web build in a browser.
+## Screenshots
 
-### Quick start
+| Store Overview | Receipts | Utang |
+| :-: | :-: | :-: |
+| <img src="docs/screenshots/store-overview.jpg" width="250" alt="Store Overview" /> | <img src="docs/screenshots/receipts.jpg" width="250" alt="Receipts" /> | <img src="docs/screenshots/utang.jpg" width="250" alt="Utang ledger" /> |
+| **Shift & Z-Reading** | **Staff & PIN** | **Settings** |
+| <img src="docs/screenshots/shift-z-reading.jpg" width="250" alt="Shift and Z-Reading" /> | <img src="docs/screenshots/staff.jpg" width="250" alt="Staff" /> | <img src="docs/screenshots/pin-roles.jpg" width="250" alt="PIN and Roles settings" /> |
+
+## Quick start
 
 ```bash
 flutter pub get
-flutter run                        # choose an Android device, Windows or Chrome
-flutter build apk --release        # Android APK: build\app\outputs\flutter-apk\app-release.apk
-flutter build windows --release    # Windows PC build: build\windows\x64\runner\Release
-flutter build web                  # Web bundle: build/web
+flutter run                        # Android device, Windows or Chrome
+flutter build apk --release        # build\app\outputs\flutter-apk\app-release.apk
+flutter build windows --release    # build\windows\x64\runner\Release
 ```
 
-Requires Flutter 3.47+ (Dart 3.13). See [Running](#running) for install steps, the
-[Windows notes](#pc-version-windows) for the PC build, and
-[Platform support](#platform-support) for what each platform can do.
-
-### In this README
-
-[Features](#features) · [Running](#running) · [PC version](#pc-version-windows) ·
-[Platform support](#platform-support) · [Data compatibility](#data-compatibility) ·
-[Project structure](#project-structure) · [UI design system](#ui-design-system) ·
-[Tests](#tests) · [Differences from the Android app](#bug-fixes-and-intentional-differences-from-the-android-app) ·
-[Backup and device transfer](#backup-restore-and-safe-device-transfer) ·
-[Shift and X / Z readings](#shift-x--z-reading-rules) · [PIN roles](#pin-roles) ·
-[Utang rules](#utang-ledger-rules) · [Void and refund rules](#void--refund-rules) ·
-[Stock adjustment rules](#stock-adjustment-rules)
+Requires Flutter 3.47+ (Dart 3.13).
 
 ## Features
 
@@ -102,10 +69,11 @@ Requires Flutter 3.47+ (Dart 3.13). The release APK is signed with the debug key
 fine for installing directly on the store's tablets (copy the APK to the device and open it, or use
 `adb install`); publishing to the Play Store would need a private signing key.
 
-**Installing on Android:** copy `app-release.apk` (from `build\app\outputs\flutter-apk\` after the
-release build) to the phone or tablet and tap it — allow "Install unknown apps" for the file
-manager or browser when Android asks. Existing data on the device is kept when updating over an
-older build of the same app.
+**Installing on Android:** download `RouzseanPOS-1.0.0.apk` from the
+[latest release](https://github.com/SeanRoger1007/Rouzsean-pos-flutter/releases/latest) (or copy
+`app-release.apk` from `build\app\outputs\flutter-apk\` after a local release build) to the phone
+or tablet and tap it — allow "Install unknown apps" for the file manager or browser when Android
+asks. Existing data on the device is kept when updating over an older build of the same app.
 
 ## PC version (Windows)
 
