@@ -1,0 +1,41 @@
+name: rouzsean_pos
+description: "Rouzsean POS System - Flutter conversion of the Rouzsean Point of Sale Android app"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.6
+  sqflite: ^2.4.8
+  sqflite_common_ffi: ^2.4.8
+  sqflite_common_ffi_web: ^1.3.2
+  path: ^1.9.1
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
+  intl: ^0.20.3
+  fl_chart: ^1.3.2
+  image_picker: ^1.2.4
+  file_picker: ^13.6.3
+  mobile_scanner: ^7.5.1
+  flutter_blue_classic: ^0.1.1
+  gbk_codec: ^0.4.0
+  archive: ^4.8.3
+  pdf: ^3.14.0
+  printing: ^6.0.0
+  crypto: ^3.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/bg_logo.jpg
+    - assets/images/logo.png
